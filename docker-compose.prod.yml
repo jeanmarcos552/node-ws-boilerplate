@@ -11,3 +11,5 @@ services:
     environment:
       - NODE_ENV=production
     restart: unless-stopped
+    mem_limit: 150m
+    memswap_limit: 150m
