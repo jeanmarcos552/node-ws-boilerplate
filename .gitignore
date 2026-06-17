@@ -10,3 +10,4 @@ node-ws/yarn-error.log*
 node-ws/.idea/
 node-ws/*.log
 node_modules/.yarn-integrity
+.env
