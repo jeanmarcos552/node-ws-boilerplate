@@ -1,13 +1,19 @@
-node-ws/node_modules/
-node-ws/dist/
-node-ws/.env
-.DS_Store
-node-ws/.DS_Store
-.vscode/
-node-ws/coverage/
-node-ws/npm-debug.log*
-node-ws/yarn-error.log*
-node-ws/.idea/
-node-ws/*.log
-node_modules/.yarn-integrity
+# Dependencies
+node_modules/
+
+# Build / coverage
+dist/
+coverage/
+
+# Environment
 .env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
