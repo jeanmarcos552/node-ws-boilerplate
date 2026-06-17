@@ -1,0 +1,45 @@
+name: Deploy to AWS Lightsail
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Copy files via SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.LIGHTSAIL_HOST }}
+          username: ${{ secrets.LIGHTSAIL_USER }}
+          key: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          source: "node-ws/,docker-compose.prod.yml"
+          target: "~/ws-node"
+          strip_components: 0
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.LIGHTSAIL_HOST }}
+          username: ${{ secrets.LIGHTSAIL_USER }}
+          key: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          script: |
+            cd ~/ws-node
+
+            # Garante que o .env de produção existe (criado manualmente na primeira vez)
+            if [ ! -f node-ws/.env ]; then
+              echo "ERRO: node-ws/.env não encontrado. Crie o arquivo de produção no servidor."
+              exit 1
+            fi
+
+            # Build e sobe em background
+            docker compose -f docker-compose.prod.yml up --build -d
+
+            # Remove imagens antigas para não acumular disco
+            docker image prune -f
