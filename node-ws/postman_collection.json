@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "node-ws API",
+    "description": "Endpoints HTTP do serviço WebSocket (node-ws). Autenticação via header X-API-KEY (WS_HTTP_API_KEY).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "SUA_WS_HTTP_API_KEY",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Verifica se o servidor está no ar. Retorna { ok: true }."
+      },
+      "response": []
+    },
+    {
+      "name": "Event Check-in (broadcast)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-KEY",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event\": \"checkin\",\n  \"payload\": {\n    \"event_id\": 1,\n    \"user_id\": 123,\n    \"name\": \"Fulano de Tal\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/events/checkin",
+          "host": ["{{baseUrl}}"],
+          "path": ["events", "checkin"]
+        },
+        "description": "Faz broadcast do payload para a sala event:{event_id}. Campos obrigatórios: 'event' (nome do evento socket) e 'payload.event_id'. O restante do payload é livre."
+      },
+      "response": []
+    },
+    {
+      "name": "Event Active Connections",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-KEY",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/events/connections/{{eventId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["events", "connections", "{{eventId}}"]
+        },
+        "description": "Retorna as conexões ativas de um evento: { event_id, total_connections, connections[] }."
+      },
+      "response": []
+    }
+  ]
+}

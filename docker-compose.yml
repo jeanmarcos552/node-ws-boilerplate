@@ -1,0 +1,14 @@
+services:
+  node-ws:
+    build:
+      context: ./node-ws
+      dockerfile: Dockerfile
+    container_name: node-ws
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./node-ws/src:/app/src
+      - ./node-ws/.env:/app/.env
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
